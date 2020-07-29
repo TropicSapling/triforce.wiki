@@ -1,1 +1,1 @@
-Welcome to the P+ wiki!
+Welcome to the Triforce wiki!
