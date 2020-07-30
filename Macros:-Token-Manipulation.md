@@ -28,33 +28,7 @@ Here we got this list of tokens: `Some`, ` `, `[`, `[`, `tokens`, `]`, `]`, ` `,
 
 Below are some examples showing the syntax for declaring symblocks, symgroups and symindies:
 
-```Swift
-decl symblock enclosed by /* */ with escaper \ for scope    // automatically nestable, since enclosers are different
-decl symblock enclosed by "  "  with escaper \ for scope    // "escape like \"this\""
-decl symblock enclosed by '  '  with escaper \ for scope
-
-// The behaviour of symblocks need to be defined before they are used!
-// Anything between the enclosers of a symblock can be captured for function input.
-// The captured symbols will be implicitly permafrosted, which must be marked.
-// Below we define multi-line comments to do nothing:
-func /*(implicitly permafrosted)*/ {
-    // we leave the function body empty, as we want comments to be ignored
-};
-
-/*
-    This comment will be ignored.
-*/
-
-decl symgroup  + - * / = % for scope    // ex tokens: `+`, `++`, `**`, `**=`
-decl symindies { } [ ] " ' for scope    // ex tokens: `{`, `}`, `[`, `"`
-
-// Now we can define a number range function!
-func $n..$m {
-    n|(n + 1)|...|m
-};
-
-15..25 // => `15|16|...|25`
-```
+![Examples](https://github.com/TropicSapling/triforce/blob/master/img/wiki/token_manipulation.PNG)
 
 Pretty cool! But some things are so special that they need to (or are better left) built-in:
 - `linecomment` is a built-in symblock for, you guessed it, `// one-line comments`
