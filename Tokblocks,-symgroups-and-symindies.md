@@ -2,20 +2,21 @@ In Triforce, every symbol (any UTF-8 code point) is either part of a group or is
 
 During the tokenisation phase, symbols form tokens in a way decided by this system. TODO...
 
-Below is an example showing the syntax for declaring symgroups and symindies:
+Below is an example showing the syntax for declaring tokblocks, symgroups and symindies:
 
 ```
-decl tokblock enclosed by // \n with escaper \ for scope
-decl tokblock enclosed by /* */ with escaper \ for scope
-decl tokblock enclosed by "  "  with escaper \ for scope
+decl tokblock enclosed by /* */ with escaper \ for scope    /* automatically /*nestable*/ if enclosers are different */
+decl tokblock enclosed by "  "  with escaper \ for scope    // "escape like \"this\""
 decl tokblock enclosed by '  '  with escaper \ for scope
 
 decl symgroup  + - * / = % for scope    // ex tokens: `+`, `++`, `**`, `**=`
 decl symindies { } [ ] " ' for scope    // ex tokens: `{`, `}`, `[`, `"`
 ```
 
-2 built-in symgroups: alphanum, whitespace
-
-2 built-in symindies: `(`, `)`
+Pretty cool! But some things are so special that they need to (or are better left) built-in:
+- `linecomment` is a built-in tokblock for, you guessed it, `// one-line comments`
+- `default` is a built-in symgroup for every symbol not in another symgroup
+- `whitespace` is a built-in symgroup for space, tabs, newlines, etc.
+- `(` and `)` are built-in symindies
 
 Symbols part of the same symgroup that are next to eachother form a token. Every symindie is its own token. Maybe I should just rename `symindies` to `symtokens`... but the former sounds funnier :P
