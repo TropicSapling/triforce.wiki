@@ -2,15 +2,34 @@ In Triforce, every symbol (any UTF-8 code point) is either part of a group or is
 
 During the tokenisation phase, symbols form tokens in a way decided by this system. TODO...
 
-Below is an example showing the syntax for declaring tokblocks, symgroups and symindies:
+Below are some examples showing the syntax for declaring tokblocks, symgroups and symindies:
 
-```
-decl tokblock enclosed by /* */ with escaper \ for scope    /* automatically /*nestable*/ if enclosers are different */
+```Swift
+decl tokblock enclosed by /* */ with escaper \ for scope    // automatically nestable, since enclosers are different
 decl tokblock enclosed by "  "  with escaper \ for scope    // "escape like \"this\""
 decl tokblock enclosed by '  '  with escaper \ for scope
 
+// The behaviour of tokblocks need to be defined before they are used!
+// Anything between the enclosers of a tokblock can be captured for function input.
+// The captured symbols will be implicitly permafrosted, which must be marked.
+// Below we define multi-line comments to do nothing:
+func /*(implicitly permafrosted)*/ {
+    // we leave the function body empty, as we want comments to be ignored
+};
+
+/*
+    This comment will be ignored.
+*/
+
 decl symgroup  + - * / = % for scope    // ex tokens: `+`, `++`, `**`, `**=`
 decl symindies { } [ ] " ' for scope    // ex tokens: `{`, `}`, `[`, `"`
+
+// Now we can define a number range function!
+func $n..$m {
+    n|(n + 1)|...|m
+};
+
+15..25 // => `15|16|...|25`
 ```
 
 Pretty cool! But some things are so special that they need to (or are better left) built-in:
@@ -19,4 +38,4 @@ Pretty cool! But some things are so special that they need to (or are better lef
 - `whitespace` is a built-in symgroup for space, tabs, newlines, etc.
 - `(` and `)` are built-in symindies
 
-Symbols part of the same symgroup that are next to eachother form a token. Every symindie is its own token. Maybe I should just rename `symindies` to `symtokens`... but the former sounds funnier :P
+Symbols part of the same symgroup that are next to eachother form a token. Every symindie is its own token.
