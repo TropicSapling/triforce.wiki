@@ -31,7 +31,6 @@ Below are some examples showing the syntax for declaring symblocks, symgroups an
 ![Examples](https://github.com/TropicSapling/triforce/blob/master/img/wiki/token_manipulation.PNG)
 
 Pretty cool! But some things are so special that they need to (or are better left) built-in:
-- `linecomment` is a built-in symblock for, you guessed it, `// one-line comments`
 - `default` is a built-in symgroup for every symbol not in another symgroup
 - `whitespace` is a built-in symgroup for space, tabs, newlines, etc.
 - `(` and `)` are built-in symindies
