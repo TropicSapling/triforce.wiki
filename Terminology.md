@@ -1,6 +1,9 @@
-- What's called a function in other programming languages is here called an *omnifunction* (since it can be used for almost all things, even to represent values)
-- A *function* is an omnifunction **not** representing a value
-- A *value* is an omnifunction representing a value
-- Advanced values are sometimes called *structures*
-- A *pattern* is like an omnifunction but without a function body
-- A *variable* is a pattern without any inputs
+Triforce-specific terminology.
+
+--------
+
+| Term       | Description                       |
+|------------|-----------------------------------|
+| Statements | Expressions evaluating to nothing |
+| Patterns   | Function headers                  |
+| Variables  | Patterns without input            |
